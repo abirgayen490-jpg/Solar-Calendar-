@@ -29,3 +29,4 @@ for(let y=1900;y<=2100;y++)$('year').add(new Option(y,y));months.forEach((m,i)=>
 $('sync').onclick=async()=>{const b=$('sync');b.disabled=true;$('status').textContent='Connecting...';try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&daily=sunrise,sunset,daylight_duration&timezone=Asia%2FKolkata&forecast_days=16');if(!r.ok)throw Error();const a=(await r.json()).daily;const next={};a.time.forEach((k,i)=>{const rise=Date.parse(a.sunrise[i]+'+05:30'),set=Date.parse(a.sunset[i]+'+05:30');if(Number.isFinite(rise)&&Number.isFinite(set))next[k]={rise,set,seconds:a.daylight_duration[i]}});if(!Object.keys(next).length)throw Error();online=next;$('status').textContent='Online · Open-Meteo for forecast dates';render()}catch(e){$('status').textContent='Sync unavailable · Calculated data'}finally{b.disabled=false}};
 load();setInterval(hero,1000);
 </script></body></html>
+
